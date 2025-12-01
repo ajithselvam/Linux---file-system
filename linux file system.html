@@ -1,0 +1,243 @@
+import React, { useState } from 'react';
+import { Folder, HardDrive, Settings, Users, Home, FileText, Package, Terminal, Database, Lock, Cpu } from 'lucide-react';
+
+const LinuxFileSystem = () => {
+  const [selectedDir, setSelectedDir] = useState(null);
+
+  const directories = [
+    {
+      name: '/',
+      icon: <HardDrive className="w-6 h-6" />,
+      color: 'bg-red-500',
+      description: 'Root Directory',
+      detail: 'The top of the file system hierarchy. Everything starts here. Like C:\\ in Windows.',
+      analogy: '🏠 The foundation of your house - everything is built on top of it'
+    },
+    {
+      name: '/home',
+      icon: <Home className="w-6 h-6" />,
+      color: 'bg-blue-500',
+      description: 'User Home Directories',
+      detail: 'Contains personal folders for each user (/home/ajith, /home/john). Your documents, downloads, pictures are here.',
+      analogy: '🚪 Your personal bedroom in the house - your private space'
+    },
+    {
+      name: '/root',
+      icon: <Lock className="w-6 h-6" />,
+      color: 'bg-purple-500',
+      description: 'Root User Home',
+      detail: 'Home directory for the root (administrator) user. Separate from /home for security.',
+      analogy: '👑 The master bedroom - only for the house owner (admin)'
+    },
+    {
+      name: '/bin',
+      icon: <Terminal className="w-6 h-6" />,
+      color: 'bg-green-500',
+      description: 'Essential User Binaries',
+      detail: 'Basic commands needed by all users: ls, cp, mv, cat, bash. Available even in single-user mode.',
+      analogy: '🔧 Your everyday toolbox - hammer, screwdriver, basic tools everyone uses'
+    },
+    {
+      name: '/sbin',
+      icon: <Settings className="w-6 h-6" />,
+      color: 'bg-orange-500',
+      description: 'System Binaries',
+      detail: 'System administration commands: fdisk, reboot, ifconfig. Only root should run these.',
+      analogy: '🛠️ Professional power tools - only skilled people should use them'
+    },
+    {
+      name: '/etc',
+      icon: <FileText className="w-6 h-6" />,
+      color: 'bg-yellow-500',
+      description: 'Configuration Files',
+      detail: 'System-wide configuration files: /etc/passwd, /etc/fstab, /etc/apt/sources.list',
+      analogy: '📋 The house blueprint and instruction manuals - how everything should work'
+    },
+    {
+      name: '/var',
+      icon: <Database className="w-6 h-6" />,
+      color: 'bg-pink-500',
+      description: 'Variable Data',
+      detail: 'Files that change frequently: logs (/var/log), temporary files, databases, website files.',
+      analogy: '📝 Your daily diary and receipts - things that constantly change and grow'
+    },
+    {
+      name: '/tmp',
+      icon: <Folder className="w-6 h-6" />,
+      color: 'bg-cyan-500',
+      description: 'Temporary Files',
+      detail: 'Temporary files created by programs. Usually cleared on reboot. Anyone can write here.',
+      analogy: '🗑️ Scratch paper - use it temporarily, throw it away later'
+    },
+    {
+      name: '/usr',
+      icon: <Package className="w-6 h-6" />,
+      color: 'bg-indigo-500',
+      description: 'User Programs',
+      detail: 'User applications and utilities. Contains /usr/bin (programs), /usr/lib (libraries), /usr/share (shared data).',
+      analogy: '🏪 The shopping mall - where most programs and apps are stored'
+    },
+    {
+      name: '/opt',
+      icon: <Package className="w-6 h-6" />,
+      color: 'bg-teal-500',
+      description: 'Optional Software',
+      detail: 'Third-party applications that are not part of the system. Like Google Chrome, Slack.',
+      analogy: '📦 Storage unit for extra stuff you bought separately'
+    },
+    {
+      name: '/boot',
+      icon: <Cpu className="w-6 h-6" />,
+      color: 'bg-red-600',
+      description: 'Boot Files',
+      detail: 'Files needed to boot the system: kernel (vmlinuz), bootloader (GRUB), initrd.',
+      analogy: '🔑 The ignition key - needed to start your car (computer)'
+    },
+    {
+      name: '/dev',
+      icon: <HardDrive className="w-6 h-6" />,
+      color: 'bg-gray-600',
+      description: 'Device Files',
+      detail: 'Device files representing hardware: /dev/sda (hard drive), /dev/usb, /dev/null.',
+      analogy: '🔌 All the plugs and ports in your house - connect to hardware here'
+    },
+    {
+      name: '/proc',
+      icon: <Cpu className="w-6 h-6" />,
+      color: 'bg-violet-500',
+      description: 'Process Information',
+      detail: 'Virtual filesystem with system/process info: /proc/cpuinfo, /proc/meminfo. Not real files!',
+      analogy: '📊 Live dashboard showing what\'s happening right now in your system'
+    },
+    {
+      name: '/sys',
+      icon: <Settings className="w-6 h-6" />,
+      color: 'bg-lime-500',
+      description: 'System Information',
+      detail: 'Virtual filesystem for hardware and kernel information. Interact with kernel here.',
+      analogy: '🎛️ Control panel for system hardware and kernel settings'
+    },
+    {
+      name: '/lib',
+      icon: <Database className="w-6 h-6" />,
+      color: 'bg-amber-500',
+      description: 'System Libraries',
+      detail: 'Essential shared libraries needed by binaries in /bin and /sbin. Like .dll in Windows.',
+      analogy: '📚 Shared library - books that many programs need to reference'
+    },
+    {
+      name: '/mnt',
+      icon: <HardDrive className="w-6 h-6" />,
+      color: 'bg-emerald-500',
+      description: 'Mount Point',
+      detail: 'Temporary mount point for manually mounting filesystems (USB, external drives).',
+      analogy: '🚗 Guest parking - temporary spot for external drives'
+    },
+    {
+      name: '/media',
+      icon: <HardDrive className="w-6 h-6" />,
+      color: 'bg-sky-500',
+      description: 'Removable Media',
+      detail: 'Auto-mount point for removable media: /media/usb, /media/cdrom.',
+      analogy: '💿 Media center - where your USB drives and CDs appear automatically'
+    },
+    {
+      name: '/srv',
+      icon: <Database className="w-6 h-6" />,
+      color: 'bg-rose-500',
+      description: 'Service Data',
+      detail: 'Data for services provided by the system: web server files, FTP files.',
+      analogy: '🏪 Store inventory - data that your services provide to others'
+    }
+  ];
+
+  return (
+    <div className="w-full max-w-6xl mx-auto p-6 bg-gray-50">
+      <div className="mb-8 text-center">
+        <h1 className="text-3xl font-bold mb-2 text-gray-800">Linux File System Hierarchy</h1>
+        <p className="text-gray-600">Click on any directory to learn more</p>
+      </div>
+
+      {/* Visual Tree Structure */}
+      <div className="mb-8 bg-white rounded-lg p-6 shadow-lg">
+        <div className="flex items-center mb-4">
+          <HardDrive className="w-8 h-8 text-red-500 mr-3" />
+          <span className="text-2xl font-bold">/ (Root)</span>
+        </div>
+        
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 ml-8">
+          {directories.slice(1).map((dir) => (
+            <button
+              key={dir.name}
+              onClick={() => setSelectedDir(dir)}
+              className={`${dir.color} text-white p-3 rounded-lg hover:opacity-80 transition-all transform hover:scale-105 flex items-center gap-2`}
+            >
+              {dir.icon}
+              <span className="font-mono font-bold">{dir.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Detail Panel */}
+      {selectedDir && (
+        <div className="bg-white rounded-lg p-6 shadow-lg border-l-4" style={{borderColor: selectedDir.color.replace('bg-', '#')}}>
+          <div className="flex items-center gap-4 mb-4">
+            <div className={`${selectedDir.color} p-3 rounded-lg text-white`}>
+              {selectedDir.icon}
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold font-mono text-gray-800">{selectedDir.name}</h2>
+              <p className="text-lg text-gray-600">{selectedDir.description}</p>
+            </div>
+          </div>
+          
+          <div className="space-y-4">
+            <div>
+              <h3 className="font-semibold text-gray-700 mb-2">What it contains:</h3>
+              <p className="text-gray-600">{selectedDir.detail}</p>
+            </div>
+            
+            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+              <h3 className="font-semibold text-blue-800 mb-2">Easy to remember:</h3>
+              <p className="text-blue-700">{selectedDir.analogy}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Quick Reference */}
+      <div className="mt-8 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-6 shadow-lg">
+        <h2 className="text-xl font-bold mb-4">💡 Quick Memory Tips</h2>
+        <div className="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <p className="font-semibold mb-1">📁 For Users:</p>
+            <p>/home - Your files</p>
+            <p>/tmp - Temporary stuff</p>
+            <p>/media - USB drives</p>
+          </div>
+          <div>
+            <p className="font-semibold mb-1">⚙️ For System:</p>
+            <p>/etc - Configuration</p>
+            <p>/var - Logs & changing data</p>
+            <p>/boot - Startup files</p>
+          </div>
+          <div>
+            <p className="font-semibold mb-1">🔧 For Programs:</p>
+            <p>/bin - Basic commands</p>
+            <p>/usr - Applications</p>
+            <p>/opt - Extra software</p>
+          </div>
+          <div>
+            <p className="font-semibold mb-1">🖥️ For Hardware:</p>
+            <p>/dev - Devices</p>
+            <p>/proc - Running processes</p>
+            <p>/sys - System info</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LinuxFileSystem;
